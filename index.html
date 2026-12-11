@@ -16,8 +16,8 @@
 <script>
 /* ===== Supabase-koppeling: vul hier je eigen gegevens in (zie LEESMIJ.md) ===== */
 window.APP_CONFIG = {
-  supabaseUrl: '',      // bijv. 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: ''   // de "anon public" key uit Project Settings → API
+  supabaseUrl: 'https://yvfyzylzavzgicegzoak.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Znl6eWx6YXZ6Z2ljZWd6b2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODUwMDQsImV4cCI6MjExMjU2MTAwNH0.3cloCLQ5pHiWzHNBXhfEbLmAfMJAnJRdbMymWA3aOpg'
 };
 </script>
 <style>
@@ -1950,7 +1950,7 @@ VIEWS.instellingen.after = () => {
   $('#pform').addEventListener('submit', e => { e.preventDefault(); S.profile = { ...S.profile, name: $('#pn').value.trim(), exam: $('#px').value || S.profile.exam, u: now() }; save(); toast('Opgeslagen', 'ok'); });
   const lf = $('#lform'); if (lf) lf.addEventListener('submit', async e => { e.preventDefault(); $('#lmsg').textContent = 'Bezig met inloggen…'; const { error } = await SYNC.sb.auth.signInWithPassword({ email: $('#le').value.trim(), password: $('#lp').value }); $('#lmsg').textContent = error ? 'Inloggen mislukt: ' + error.message : ''; if (!error) { toast('Ingelogd', 'ok'); setTimeout(route, 400); } });
 };
-ACT.signup = async () => { const em = $('#le').value.trim(), pw = $('#lp').value; if (!em || pw.length < 6) { $('#lmsg').textContent = 'Vul een e-mailadres en een wachtwoord van minstens 6 tekens in.'; return; } const { data, error } = await SYNC.sb.auth.signUp({ email: em, password: pw }); $('#lmsg').textContent = error ? 'Aanmaken mislukt: ' + error.message : data.session ? 'Account aangemaakt en ingelogd.' : 'Account aangemaakt. Bevestig je e-mailadres via de link in je mail en log daarna in.'; if (data?.session) setTimeout(route, 400); };
+ACT.signup = async () => { const em = $('#le').value.trim(), pw = $('#lp').value; if (!em || pw.length < 6) { $('#lmsg').textContent = 'Vul een e-mailadres en een wachtwoord van minstens 6 tekens in.'; return; } const { data, error } = await SYNC.sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: location.origin + location.pathname } }); $('#lmsg').textContent = error ? 'Aanmaken mislukt: ' + error.message : data.session ? 'Account aangemaakt en ingelogd.' : 'Account aangemaakt. Bevestig je e-mailadres via de link in je mail en log daarna in.'; if (data?.session) setTimeout(route, 400); };
 ACT.logout = async () => { await SYNC.sb.auth.signOut(); toast('Uitgelogd'); route(); };
 ACT.syncNow = () => syncNow(true);
 ACT.copyBackup = async () => { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Back-up gekopieerd', 'ok'); } catch (e) { $('#imp').value = JSON.stringify(S); $('#imp').select(); toast('Kopiëren lukte niet automatisch: de back-up staat geselecteerd in het tekstvak'); } };
