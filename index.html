@@ -353,16 +353,46 @@ textarea{margin-top:12px;resize:vertical}
 #capsvg{height:220px}.capno .ax{font-size:12px}
 @media (max-width:600px){.mt{display:none}}
 
+/* lettergrootte */
+body{zoom:var(--zoom,1)}
+.side{height:calc(100vh / var(--zoom,1))}.modal-card{max-height:calc(88vh / var(--zoom,1))}
+.side-foot{margin-top:auto;display:flex;gap:8px;align-items:center}.side .sync-pill{margin-top:0}
+.top-r{display:flex;gap:8px;align-items:center}
+.aa-btn{display:inline-flex;align-items:baseline;justify-content:center;gap:1px;width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:700 18px var(--f);cursor:pointer;flex:none}.aa-btn small{font-size:12px}
+.zoom-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.zp{display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-family:var(--f)}
+.zp span{font-weight:700;line-height:1}.zp small{font-size:12px;color:var(--mute)}.zp.on{border-color:var(--pri);background:var(--pri-soft);box-shadow:0 0 0 2px var(--pri) inset}
+.zoom-demo{background:var(--card2);border-radius:12px;padding:12px 14px;font-size:18px;margin:0}
+@media (max-width:420px){.zp small{font-size:10.5px}}
+
+/* formules */
+.modal-card{transition:max-width .2s}.modal.wide .modal-card{max-width:940px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:12px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.fcard h4{margin:0;font-size:17px}
+.fbig{font-size:clamp(17px,2vw,20px);font-weight:700;color:var(--pri);background:var(--pri-soft);padding:12px 14px;border-radius:10px;line-height:1.35;font-variant-numeric:tabular-nums;clip-path:inset(0 100% 0 0)}
+.fcard.play .fbig{animation:wipe .7s ease forwards;animation-delay:calc(var(--k)*.15s)}
+.fterms{border-collapse:collapse;font-size:15px;width:100%}.fterms th{text-align:left;padding:5px 10px 5px 0;white-space:nowrap;vertical-align:top;color:var(--ink)}.fterms td{padding:5px 6px;vertical-align:top;color:var(--mute)}.fterms tr+tr{border-top:1px solid var(--line)}.fterms .fu{text-align:right;white-space:nowrap;color:var(--pri);font-weight:700}
+.fwhy,.fchk,.fvb{margin:0;font-size:15.5px}.flab{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.fchk{background:var(--card2);border-radius:10px;padding:8px 12px}.fchk.big{font-size:20px;display:inline-block}.cxl{font-variant-numeric:tabular-nums;font-weight:700}
+.cx{position:relative;color:var(--mute);display:inline-block}.cx::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.play .cx::after,.fintro .cx::after{animation:strike .4s ease forwards;animation-delay:calc(.8s + var(--i)*.35s)}@keyframes strike{to{transform:scaleX(1)}}
+.fvb{color:var(--ink)}.fb-btns{display:grid;gap:4px;flex:none}.fb-f{margin-top:8px;padding-left:0}
+.fsec h2{font-size:22px;margin:0}.fnav{position:sticky;top:calc(64px / var(--zoom,1));z-index:5;background:var(--bg);padding:8px 0;margin:0 0 10px}
+@media (min-width:961px){.fnav{top:0}}
+.fb-f{white-space:nowrap}
+@media (max-width:520px){.topbar .sync-pill{padding:8px}.topbar .sync-pill span{display:none}.topbar .sync-pill i{width:10px;height:10px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" aria-label="Hoofdmenu">
     <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b6a85"/><path d="M11 29 25 15" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23 13l4 4M27 9l4 4M29 11l-4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 29l-3 3" stroke="#ff8466" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="24" r="1.6" fill="#0b6a85"/><circle cx="20" cy="20" r="1.6" fill="#0b6a85"/></svg><span>Anesthesie Studie<small>opleiding anesthesiemedewerker</small></span></div>
-    <nav class="nav"><a href="#vandaag" data-nav="vandaag" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Vandaag</span></a><a href="#rekenen" data-nav="rekenen" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m3 0h3M8 16h2m3 0h3"/></svg><span>Rekentoets</span></a><a href="#leren" data-nav="leren" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/></svg><span>Leren</span></a><a href="#farmacologie" data-nav="farmacologie" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Farmacologie</span></a><a href="#anatomie" data-nav="anatomie" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Anatomie & fysiologie</span></a><a href="#apparatuur" data-nav="apparatuur" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Apparatuur & monitoring</span></a><a href="#planner" data-nav="planner" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/><path d="m9 15 2 2 4-4"/></svg><span>Planner</span></a><a href="#instellingen" data-nav="instellingen" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Instellingen</span></a></nav>
-    <span class="sync-pill" data-s="local"><i></i><span>Alleen dit apparaat</span></span>
+    <nav class="nav"><a href="#vandaag" data-nav="vandaag" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Vandaag</span></a><a href="#rekenen" data-nav="rekenen" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m3 0h3M8 16h2m3 0h3"/></svg><span>Rekentoets</span></a><a href="#formules" data-nav="formules" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Formuleblad</span></a><a href="#leren" data-nav="leren" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/></svg><span>Leren</span></a><a href="#farmacologie" data-nav="farmacologie" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Farmacologie</span></a><a href="#anatomie" data-nav="anatomie" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Anatomie & fysiologie</span></a><a href="#apparatuur" data-nav="apparatuur" class="subn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Apparatuur & monitoring</span></a><a href="#planner" data-nav="planner" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/><path d="m9 15 2 2 4-4"/></svg><span>Planner</span></a><a href="#instellingen" data-nav="instellingen" class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Instellingen</span></a></nav>
+    <div class="side-foot"><button class="aa-btn" data-act="zoomMenu" aria-label="Lettergrootte aanpassen">A<small>A</small></button><span class="sync-pill" data-s="local"><i></i><span>Alleen dit apparaat</span></span></div>
   </aside>
-  <header class="topbar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b6a85"/><path d="M11 29 25 15" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23 13l4 4M27 9l4 4M29 11l-4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 29l-3 3" stroke="#ff8466" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="24" r="1.6" fill="#0b6a85"/><circle cx="20" cy="20" r="1.6" fill="#0b6a85"/></svg><span>Anesthesie Studie</span></div><a href="#instellingen" class="sync-pill" data-s="local" style="text-decoration:none"><i></i><span>Alleen dit apparaat</span></a></header>
+  <header class="topbar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b6a85"/><path d="M11 29 25 15" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23 13l4 4M27 9l4 4M29 11l-4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 29l-3 3" stroke="#ff8466" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="24" r="1.6" fill="#0b6a85"/><circle cx="20" cy="20" r="1.6" fill="#0b6a85"/></svg><span>Anesthesie Studie</span></div><div class="top-r"><button class="aa-btn" data-act="zoomMenu" aria-label="Lettergrootte aanpassen">A<small>A</small></button><a href="#instellingen" class="sync-pill" data-s="local" style="text-decoration:none"><i></i><span>Alleen dit apparaat</span></a></div></header>
   <main id="main" tabindex="-1"><p class="muted">Laden…</p></main>
   <nav class="bnav" aria-label="Menu"><a href="#vandaag" data-nav="vandaag" class="bn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Vandaag</span></a><a href="#rekenen" data-nav="rekenen" class="bn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m3 0h3M8 16h2m3 0h3"/></svg><span>Rekenen</span></a><a href="#leren" data-nav="leren" class="bn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/></svg><span>Leren</span></a><a href="#planner" data-nav="planner" class="bn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/><path d="m9 15 2 2 4-4"/></svg><span>Planner</span></a><a href="#instellingen" data-nav="instellingen" class="bn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Meer</span></a></nav>
 </div>
@@ -1064,6 +1094,15 @@ function daysUntilExam() { const [y, m, d] = (S.profile.exam || '2027-03-01').sp
 const pctTxt = x => Math.round(x * 100) + '%';
 const dateNL = t => new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
 
+/* ---------- lettergrootte (per apparaat) ---------- */
+const ZOOMS = [[0.9, 'Klein'], [1, 'Normaal'], [1.12, 'Groot'], [1.25, 'Groter'], [1.4, 'Grootst']];
+function getZoom() { try { const z = parseFloat(localStorage.getItem('amw-zoom')); return ZOOMS.some(x => x[0] === z) ? z : 1; } catch (e) { return 1; } }
+function applyZoom(z) { document.documentElement.style.setProperty('--zoom', z); try { localStorage.setItem('amw-zoom', z); } catch (e) { } $$('[data-act=setZoom]').forEach(b => b.classList.toggle('on', +b.dataset.z === z)); }
+function zoomPicker() { const z = getZoom(); return `<div class="zoom-pick" role="group" aria-label="Lettergrootte">${ZOOMS.map(([v, n], i) => `<button class="zp${v === z ? ' on' : ''}" data-act="setZoom" data-z="${v}" aria-label="${n}"><span style="font-size:${13 + i * 3}px">A</span><small>${n}</small></button>`).join('')}</div>`; }
+ACT.setZoom = el => { applyZoom(+el.dataset.z); window.dispatchEvent(new Event('resize')); };
+ACT.zoomMenu = () => modal(`<h2>Lettergrootte</h2><p class="muted">Geldt voor dit apparaat. Op je telefoon en laptop kun je een andere grootte kiezen.</p>${zoomPicker()}<p class="zoom-demo">Voorbeeld: Hoeveel ml trek je op bij <b class="n">25 mg</b> en <b class="n">10 mg/ml</b>?</p><div class="btn-row"><button class="btn pri" data-act="closeModal">Klaar</button></div>`);
+applyZoom(getZoom());
+
 /* ---------- iconen ---------- */
 const IC = {
   vandaag: '<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
@@ -1095,7 +1134,7 @@ function route() {
   main.innerHTML = VIEWS[v]();
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  const group = ['farmacologie', 'anatomie', 'apparatuur'].includes(v) ? 'leren' : v;
+  const group = ['farmacologie', 'anatomie', 'apparatuur'].includes(v) ? 'leren' : v === 'formules' ? 'rekenen' : v;
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === v || (a.classList.contains('bn') && a.dataset.nav === group)));
   playViz(main);
   if (VIEWS[v].after) VIEWS[v].after(main);
@@ -1208,7 +1247,7 @@ VIEWS.rekenen = () => {
       <p>${!S.intake.done ? '10 sommen, één per onderwerp. Daarna weet de app waar je begint en past de moeilijkheid zich per onderwerp aan.' : 'Slim oefenen kiest steeds het onderwerp waar je de meeste winst haalt. Na 3 goede antwoorden op rij ga je een niveau omhoog, na 2 fouten op rij een niveau terug.'}</p>
       <div class="btn-row">
         ${!S.intake.done ? `<button class="btn pri lg" data-act="startSession" data-mode="intake">${icon('target')} Instaptoets starten</button><button class="btn" data-act="startSession" data-mode="smart">Direct oefenen</button>`
-      : `<button class="btn pri lg" data-act="startSession" data-mode="smart">${icon('bolt')} Slim oefenen · 10 sommen</button><button class="btn" data-act="startExam">${icon('clock')} Proeftoets</button>`}
+      : `<button class="btn pri lg" data-act="startSession" data-mode="smart">${icon('bolt')} Slim oefenen · 10 sommen</button><button class="btn" data-act="startExam">${icon('clock')} Proeftoets</button>`}<a class="btn" href="#formules">${icon('book')} Formuleblad</a>
       </div>
       <p class="mini">${total ? `${total} sommen gemaakt · ${pctTxt(totalOk / total)} goed` : 'Nog geen sommen gemaakt'}</p>
     </div>
@@ -1304,11 +1343,11 @@ function checkQ(gaveUp) {
   $('.q-tools [data-act=giveUp]')?.remove();
   const fb = $('#fb');
   if (d.ok) {
-    fb.innerHTML = `<div class="fb ok"><svg class="okmark" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="m15 27 7 7 15-16"/></svg><div><b>Goed!</b> ${fmtA(q)} ${esc(q.u)}${change > 0 ? `<p class="lvlup">${icon('bolt')} Niveau omhoog: ${CAT[q.cat].short} → niveau ${cs(q.cat).lvl}</p>` : ''}</div><button class="btn ghost sm" data-act="showSteps">Uitleg bekijken</button></div><div id="steps"></div>`;
+    fb.innerHTML = `<div class="fb ok"><svg class="okmark" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="m15 27 7 7 15-16"/></svg><div><b>Goed!</b> ${fmtA(q)} ${esc(q.u)}${change > 0 ? `<p class="lvlup">${icon('bolt')} Niveau omhoog: ${CAT[q.cat].short} → niveau ${cs(q.cat).lvl}</p>` : ''}</div><div class="fb-btns"><button class="btn ghost sm" data-act="showSteps">Uitleg bekijken</button><button class="btn ghost sm" data-act="formules" data-cat="${q.cat}">Formule uitgelegd</button></div></div><div id="steps"></div>`;
   } else {
     $('#qcard').classList.add('wrong-shake');
     const e = ERR[d.err] || ERR.methode;
-    fb.innerHTML = `<div class="fb bad"><div class="xmark">${icon('x')}</div><div><b>${gaveUp ? 'Geen probleem — zo los je het op:' : 'Nog niet goed.'}</b> Het juiste antwoord is <b class="n">${fmtA(q)} ${esc(q.u)}</b>${!gaveUp ? `<p class="diag"><span class="tag warn">${e.n}</span> ${e.tip}</p>` : ''}${change < 0 ? `<p class="lvldown">Niveau terug naar ${cs(q.cat).lvl} — even de basis verstevigen.</p>` : ''}</div></div><div id="steps"></div>`;
+    fb.innerHTML = `<div class="fb bad"><div class="xmark">${icon('x')}</div><div><b>${gaveUp ? 'Geen probleem — zo los je het op:' : 'Nog niet goed.'}</b> Het juiste antwoord is <b class="n">${fmtA(q)} ${esc(q.u)}</b>${!gaveUp ? `<p class="diag"><span class="tag warn">${e.n}</span> ${e.tip}</p>` : ''}${change < 0 ? `<p class="lvldown">Niveau terug naar ${cs(q.cat).lvl} — even de basis verstevigen.</p>` : ''}<button class="btn ghost sm fb-f" data-act="formules" data-cat="${q.cat}">${icon('book')} Formule uitgelegd</button></div></div><div id="steps"></div>`;
     showSteps(true);
   }
   $('#checkbtn').focus({ preventScroll: true });
@@ -1363,11 +1402,13 @@ ACT.theory = el => {
     <article class="card theory"><div class="th-head">${scene(c.icon)}<div><p class="eyebrow">Uitleg</p><h1>${c.name}</h1><p class="sub">Leerdoel HU: ${c.hu.toLowerCase()}.</p></div></div>
     <div class="kern">${th.kern}</div>
     <h3>Valkuilen</h3><ul class="valk">${th.valk.map(v => `<li>${v}</li>`).join('')}</ul></article>
+    <article class="card"><div class="row-between wrap"><h3>Formules uitgelegd</h3><a class="btn ghost sm" href="#formules">Alle formules</a></div><p class="muted">Wat staat er precies, wat betekent elk deel, en waarom klopt het?</p>${formulesHTML(id)}</article>
     <article class="card"><div class="row-between"><h3>Voorbeeld</h3><button class="btn ghost sm" data-act="theory" data-cat="${id}">Nieuw voorbeeld</button></div><p class="q-text">${q.q}</p><div id="steps"></div>
     <div class="btn-row"><button class="btn pri" data-act="startSession" data-mode="cat" data-cat="${id}">${icon('bolt')} Oefen dit onderwerp</button></div></article></div>`;
   window.scrollTo(0, 0);
   stepsPlayer(q, $('#steps'), false);
   $('#steps')._all();
+  playFormules($('#main'));
 };
 
 /* ---------- proeftoets ---------- */
@@ -1418,11 +1459,176 @@ function submitExam() {
     <h1>Proeftoets ${score === EX.qs.length ? 'foutloos!' : 'nagekeken'}</h1><p class="sub">${Math.floor(dur / 60)} min ${dur % 60} s · bekijk hieronder elke vraag met uitleg.</p></article>
     <div class="review">${EX.qs.map((q, i) => `<article class="card rv ${res[i].ok ? 'ok' : 'bad'}"><div class="q-meta"><span class="tag">${i + 1}. ${CAT[q.cat].name}</span>${res[i].ok ? `<span class="tag okt">${icon('check')} goed</span>` : `<span class="tag badt">${ERR[res[i].err]?.n || 'fout'}</span>`}</div><p class="q-text">${q.q}</p>
       <p class="rv-a">Jouw antwoord: <b>${esc(EX.ans[i].v || '—')} ${esc(EX.ans[i].u)}</b> · juist: <b>${fmtA(q)} ${esc(q.u)}</b></p>
-      ${!res[i].ok ? `<div class="rv-steps" id="rvs${i}"></div><button class="btn sm" data-act="rvSteps" data-i="${i}">Uitleg tonen</button>` : ''}</article>`).join('')}</div>
+      ${!res[i].ok ? `<div class="rv-steps" id="rvs${i}"></div><div class="btn-row"><button class="btn sm" data-act="rvSteps" data-i="${i}">Uitleg tonen</button><button class="btn ghost sm" data-act="formules" data-cat="${q.cat}">Formule uitgelegd</button></div>` : ''}</article>`).join('')}</div>
     <div class="btn-row center"><button class="btn pri" data-act="startExam">Nieuwe proeftoets</button><button class="btn" data-act="quitSession">Naar overzicht</button></div></div>`;
   window.scrollTo(0, 0); playViz($('#main'));
 }
 ACT.rvSteps = el => { const i = +el.dataset.i, t = $('#rvs' + i); el.remove(); stepsPlayer(EX.qs[i], t, false); t._all(); };
+
+/* ===== Formules uitgelegd: wat staat er, wat betekent elk deel, waarom klopt het ===== */
+/* check: tekst tussen [ ] wordt animerend doorgestreept (eenheden die tegen elkaar wegvallen) */
+const FORMULES = {
+  eenheden: [
+    { naam: 'Massa: de eenhedentrap', f: '1 kg = 1000 g · 1 g = 1000 mg · 1 mg = 1000 µg',
+      terms: [['kilo (k)', 'duizend keer de basiseenheid', '× 1000'], ['milli (m)', 'een duizendste deel', '÷ 1000'], ['micro (µ)', 'een miljoenste deel', '÷ 1.000.000']],
+      waarom: 'Een voorvoegsel zegt hoe groot het "blokje" is waarmee je meet. Een milligram is duizend keer kleiner dan een gram. Wil je <b>dezelfde hoeveelheid</b> in kleinere blokjes uitdrukken, dan heb je er duizend keer zoveel nodig. Daarom geldt: <b>kleinere eenheid → groter getal</b>, en andersom.',
+      check: 'De hoeveelheid stof verandert niet, alleen de maat. 0,25 g en 250 mg zijn precies evenveel poeder.',
+      vb: '0,25 g → mg: één trede omlaag, dus × 1000 → de komma 3 plaatsen naar rechts → 250 mg.' },
+    { naam: 'Volume', f: '1 l = 10 dl = 100 cl = 1000 ml',
+      terms: [['deci (d)', 'een tiende', '÷ 10'], ['centi (c)', 'een honderdste', '÷ 100'], ['milli (m)', 'een duizendste', '÷ 1000']],
+      waarom: 'Bij volume is elke trede maar × 10 (l → dl → cl → ml). Liter naar milliliter zijn drie treden: 10 × 10 × 10 = 1000. Let op: bij massa is élke trede × 1000.',
+      check: 'Een infuuszak van 1 l is dezelfde zak als 1000 ml.', vb: '0,5 l = 500 ml · 25 cl = 250 ml.' },
+    { naam: 'Samengestelde eenheden', f: 'mg/ml = g/l  ·  mg/uur ÷ 60 = mg/min',
+      terms: [['teller', 'wat boven de streep staat (de hoeveelheid)', ''], ['noemer', 'wat onder de streep staat (per ml, per uur)', '']],
+      waarom: 'Een eenheid met een streep is een deling. Reken je teller én noemer om, dan doe je beide. Van g/l naar mg/ml gaat de teller × 1000 (g → mg) én de noemer × 1000 (l → ml). Die twee heffen elkaar op: de waarde blijft hetzelfde.',
+      check: '2 g/l = 2000 mg / 1000 ml = 2 mg/ml.', vb: '0,5 mg/min × 60 = 30 mg/uur (in een uur gaan 60 minuten voorbij).' },
+  ],
+  vloeibaar: [
+    { naam: 'Hoeveel ml moet ik optrekken?', f: 'volume (ml) = voorgeschreven dosis ÷ concentratie',
+      terms: [['dosis', 'wat de patiënt moet krijgen', 'mg of µg'], ['concentratie', 'hoeveel medicijn er in 1 ml zit', 'mg/ml'], ['volume', 'wat je optrekt', 'ml']],
+      waarom: 'De concentratie zegt hoeveel mg je "per ml" krijgt. De vraag is dus: <b>hoe vaak past die ene ml-portie in de dosis?</b> Dat aantal keren is het aantal ml. Zit er 10 mg in elke ml en heb je 25 mg nodig, dan heb je 2,5 porties van 1 ml nodig.',
+      check: '[mg] ÷ ([mg]/ml) = ml', vb: '25 mg ÷ 10 mg/ml = 2,5 ml.' },
+    { naam: 'Hoeveel heeft de patiënt gekregen?', f: 'hoeveelheid (mg) = volume (ml) × concentratie (mg/ml)',
+      terms: [['volume', 'wat je hebt gegeven', 'ml'], ['concentratie', 'mg per ml', 'mg/ml']],
+      waarom: 'Dezelfde formule, omgedraaid. Elke ml bevat een vaste portie medicijn; tel de porties bij elkaar op door te vermenigvuldigen.',
+      check: '[ml] × mg/[ml] = mg', vb: '3,5 ml × 10 mg/ml = 35 mg.' },
+    { naam: 'Concentratie van een ampul', f: 'concentratie = totale hoeveelheid ÷ totaal volume',
+      terms: [['totale hoeveelheid', 'wat op het etiket staat, bijv. 50 mg', 'mg'], ['totaal volume', 'de inhoud van de ampul, bijv. 5 ml', 'ml']],
+      waarom: 'Staat er "50 mg in 5 ml", dan is dat verdeeld over 5 gelijke ml. Elke ml bevat dus 50 ÷ 5 = 10 mg. Pas daarna kun je de eerste formule gebruiken.',
+      check: 'mg ÷ ml = mg/ml', vb: '50 mg / 5 ml = 10 mg/ml.' },
+    { naam: 'De verhoudingstabel', f: 'wat je met de ene rij doet, doe je ook met de andere',
+      terms: [['bovenste rij', 'hoeveelheid medicijn', 'mg'], ['onderste rij', 'volume', 'ml']],
+      waarom: 'Een concentratie is een vaste verhouding: 10 mg hoort altijd bij 1 ml, 20 mg bij 2 ml, 5 mg bij 0,5 ml. Zolang je boven en onder met <b>hetzelfde getal</b> vermenigvuldigt of deelt, blijft de verhouding kloppen. Zo kom je in kleine, controleerbare stappen bij het antwoord.',
+      check: 'Elke kolom heeft dezelfde verhouding mg : ml.', vb: '10 mg | 1 ml → (× 2,5) → 25 mg | 2,5 ml.' },
+  ],
+  perkg: [
+    { naam: 'Dosis op gewicht', f: 'dosis (mg) = dosis per kg (mg/kg) × gewicht (kg)',
+      terms: [['dosis per kg', 'hoeveel elke kilo lichaamsgewicht krijgt', 'mg/kg'], ['gewicht', 'lichaamsgewicht van de patiënt', 'kg']],
+      waarom: '"Per kg" betekent: voor <b>elke</b> kilo. Een patiënt van 70 kg krijgt dus 70 keer die portie. Zwaardere patiënten krijgen zo meer, lichtere minder.',
+      check: 'mg/[kg] × [kg] = mg', vb: '2 mg/kg × 70 kg = 140 mg.' },
+    { naam: 'Per dag, verdeeld over giften', f: 'per gift = (dosis per kg per dag × gewicht) ÷ aantal giften',
+      terms: [['mg/kg/dag', 'totale hoeveelheid per kg voor 24 uur', ''], ['aantal giften', 'hoe vaak per dag je geeft', '']],
+      waarom: 'Eerst bereken je wat de patiënt in totaal per dag mag krijgen. Die dagdosis verdeel je eerlijk over de momenten waarop je geeft.',
+      check: 'mg/[kg]/dag × [kg] = mg/dag → ÷ giften = mg per gift', vb: '60 mg/kg/dag × 20 kg = 1200 mg/dag ÷ 4 = 300 mg per gift.' },
+  ],
+  procent: [
+    { naam: 'Wat betekent een procent bij een oplossing?', f: 'x% = x gram per 100 ml',
+      terms: [['x%', 'het percentage op de verpakking', '%'], ['g/100 ml', 'gram opgeloste stof in 100 ml vloeistof', '']],
+      waarom: 'Procent betekent "per honderd". Bij medicijnoplossingen is dat <b>gram per 100 ml</b>. Glucose 5% bevat 5 gram suiker in elke 100 ml.',
+      check: 'NaCl 0,9% = 0,9 g zout per 100 ml = 9 g per liter.', vb: 'Glucose 10%, 500 ml: 10 g × 5 = 50 g.' },
+    { naam: 'Van procent naar mg/ml', f: 'mg/ml = percentage × 10',
+      terms: [['× 1000', 'gram naar milligram', ''], ['÷ 100', 'per 100 ml naar per 1 ml', '']],
+      waarom: 'x g per 100 ml = x × 1000 mg per 100 ml. Delen door 100 geeft de hoeveelheid in 1 ml: x × 1000 ÷ 100 = <b>x × 10</b>. Die twee stappen samen zijn het hele trucje.',
+      check: '2% = 2 g/100 ml = 2000 mg/100 ml = 20 mg/ml', vb: 'Lidocaïne 1% = 10 mg/ml · bupivacaïne 0,5% = 5 mg/ml.' },
+    { naam: 'Verhoudingen zoals 1:1000', f: '1 : n = 1 gram in n ml',
+      terms: [['1', 'één gram stof', 'g'], ['n', 'aantal ml vloeistof', 'ml']],
+      waarom: '1:1000 betekent 1 gram in 1000 ml = 1000 mg in 1000 ml = <b>1 mg/ml</b>. Elke extra nul maakt de oplossing tien keer zwakker: 1:10.000 = 0,1 mg/ml.',
+      check: '1:200.000 = 1.000.000 µg ÷ 200.000 ml = 5 µg/ml', vb: '20 ml met adrenaline 1:200.000 bevat 20 × 5 = 100 µg.' },
+  ],
+  verdunnen: [
+    { naam: 'De verdunningsformule', f: 'C₁ × V₁ = C₂ × V₂',
+      terms: [['C₁', 'concentratie van de voorraad (ampul)', 'mg/ml'], ['V₁', 'hoeveel voorraad je optrekt', 'ml'], ['C₂', 'gewenste concentratie in de eindspuit', 'mg/ml'], ['V₂', 'eindvolume (totaal na aanvullen)', 'ml']],
+      waarom: '<b>Concentratie × volume = hoeveelheid medicijn.</b> Bij verdunnen voeg je alleen vloeistof (NaCl) toe; er komt geen medicijn bij en er gaat niets af. De hoeveelheid vóór (C₁ × V₁) is dus gelijk aan de hoeveelheid ná (C₂ × V₂). Je weet drie van de vier getallen en rekent de vierde uit.',
+      check: 'mg/[ml] × [ml] = mg (links en rechts staat een hoeveelheid)', vb: '50 mg/ml × V₁ = 5 mg/ml × 10 ml → V₁ = 50 ÷ 50 = 1 ml.' },
+    { naam: 'Hoeveel NaCl voeg ik toe?', f: 'toe te voegen = V₂ − V₁',
+      terms: [['V₂', 'eindvolume', 'ml'], ['V₁', 'volume voorraad', 'ml']],
+      waarom: 'Het eindvolume bestaat uit het medicijn dat je optrok plus de vloeistof die je toevoegt. Het verschil is dus de NaCl.',
+      check: 'ml − ml = ml', vb: '1 ml efedrine aanvullen tot 10 ml → 9 ml NaCl.' },
+    { naam: '"Aanvullen tot" of "toevoegen aan"?', f: 'aanvullen tot V → eindvolume = V  ·  toevoegen aan V → eindvolume = V₁ + V',
+      terms: [['aanvullen tot', 'het totaal wordt precies dat volume', ''], ['toevoegen aan', 'het volume komt erbovenop', '']],
+      waarom: 'Dit is de klassieke valkuil. 1 ml aanvullen <b>tot</b> 10 ml geeft 10 ml totaal. 1 ml toevoegen <b>aan</b> 10 ml geeft 11 ml totaal, en dus een iets lagere concentratie.',
+      check: '10 mg in 10 ml = 1 mg/ml · 10 mg in 11 ml = 0,91 mg/ml', vb: 'Lees de vraag altijd twee keer op dit woord.' },
+  ],
+  pomp: [
+    { naam: 'Pompstand', f: 'snelheid (ml/uur) = volume (ml) ÷ tijd (uur)',
+      terms: [['volume', 'wat er in moet lopen', 'ml'], ['tijd', 'in hoeveel uur', 'uur']],
+      waarom: 'Je verdeelt het volume gelijk over de beschikbare uren. 1000 ml in 8 uur betekent elk uur een achtste deel: 125 ml.',
+      check: 'ml ÷ uur = ml/uur', vb: '1000 ml ÷ 8 uur = 125 ml/uur.' },
+    { naam: 'Tijd in minuten', f: 'ml/uur = volume (ml) ÷ tijd (min) × 60',
+      terms: [['÷ min', 'hoeveel ml per minuut', ''], ['× 60', 'een uur heeft 60 minuten', '']],
+      waarom: 'Een pomp rekent altijd per uur. Bereken eerst hoeveel er per minuut in moet en vermenigvuldig dat met 60. (Of: deel de minuten door 60 om uren te krijgen; 30 min = 0,5 uur.)',
+      check: 'ml ÷ [min] × 60 [min]/uur = ml/uur', vb: '100 ml in 30 min = 3,33 ml/min × 60 = 200 ml/uur.' },
+    { naam: 'De driehoek volume – snelheid – tijd', f: 'volume = snelheid × tijd  ·  tijd = volume ÷ snelheid',
+      terms: [['volume', 'ml', 'ml'], ['snelheid', 'ml/uur', 'ml/uur'], ['tijd', 'uur', 'uur']],
+      waarom: 'Het zijn drie kanten van dezelfde formule. Weet je er twee, dan vind je de derde. Loopt een pomp 3 uur op 100 ml/uur, dan is er 300 ml ingelopen.',
+      check: 'ml/[uur] × [uur] = ml', vb: '500 ml ÷ 125 ml/uur = 4 uur.' },
+  ],
+  druppel: [
+    { naam: 'Druppels per minuut', f: 'druppels/min = volume (ml) × druppelfactor ÷ tijd (min)',
+      terms: [['volume', 'wat er in moet lopen', 'ml'], ['druppelfactor', 'hoeveel druppels samen 1 ml vormen (staat op het systeem)', 'dr/ml'], ['tijd', 'in minuten!', 'min']],
+      waarom: 'Bij een handmatig infuus tel je druppels in plaats van ml. Reken het volume dus eerst om naar druppels (× druppelfactor) en verdeel die over het aantal minuten.',
+      check: '[ml] × dr/[ml] ÷ min = dr/min', vb: '500 ml × 20 dr/ml = 10.000 dr ÷ 240 min = 41,7 → 42 dr/min.' },
+    { naam: 'Terug naar ml per uur', f: 'ml/uur = druppels/min × 60 ÷ druppelfactor',
+      terms: [['× 60', 'druppels per uur', ''], ['÷ druppelfactor', 'druppels terug naar ml', '']],
+      waarom: 'Dezelfde stappen achterstevoren. Bij het standaard systeem (20 dr/ml) wordt dit simpelweg <b>× 3</b> (60 ÷ 20). Bij een microdruppelsysteem (60 dr/ml) zijn druppels per minuut gelijk aan ml per uur.',
+      check: 'dr/[min] × 60 [min]/uur ÷ dr/ml = ml/uur', vb: '28 dr/min × 3 = 84 ml/uur.' },
+  ],
+  spuitpomp: [
+    { naam: 'Concentratie in de spuit', f: 'concentratie = totale hoeveelheid ÷ volume spuit',
+      terms: [['totale hoeveelheid', 'wat je in de spuit hebt gedaan', 'mg of µg'], ['volume', 'tot hoeveel ml je hebt aangevuld', 'ml']],
+      waarom: 'Altijd de eerste stap: weet hoeveel medicijn er in elke ml zit. 5 mg noradrenaline in 50 ml = 0,1 mg/ml = 100 µg/ml.',
+      check: 'mg ÷ ml = mg/ml', vb: '4 mg = 4000 µg ÷ 50 ml = 80 µg/ml.' },
+    { naam: 'Pompstand', f: 'ml/uur = gewenste hoeveelheid per uur ÷ concentratie',
+      terms: [['hoeveelheid per uur', 'voorschrift omgerekend naar per uur', 'mg/uur'], ['concentratie', 'mg per ml in de spuit', 'mg/ml']],
+      waarom: 'Precies de formule van vloeibare medicatie ("dosis ÷ concentratie"), alleen nu per uur. Hoeveel ml heb ik elk uur nodig om die hoeveelheid te leveren?',
+      check: '[mg]/uur ÷ [mg]/ml = ml/uur', vb: '0,3 mg/uur ÷ 0,1 mg/ml = 3 ml/uur.' },
+    { naam: 'De volledige keten', f: 'ml/uur = µg/kg/min × kg × 60 ÷ (µg/ml)',
+      terms: [['× kg', 'van "per kg" naar de hele patiënt', ''], ['× 60', 'van "per minuut" naar "per uur"', ''], ['÷ µg/ml', 'van hoeveelheid naar volume', '']],
+      waarom: 'Elke stap haalt één stukje van de eenheid weg tot alleen ml/uur overblijft. Dat is je controle: hou je aan het eind iets anders over, dan mist er een stap.',
+      check: 'µg/[kg]/[min] × [kg] × 60 [min]/uur ÷ [µg]/ml = ml/uur', vb: '0,05 × 80 kg = 4 µg/min × 60 = 240 µg/uur ÷ 80 µg/ml = 3 ml/uur.' },
+  ],
+  zuurstof: [
+    { naam: 'Inhoud van een cilinder', f: 'liters O₂ = waterinhoud (l) × druk (bar)',
+      terms: [['waterinhoud', 'het volume van de fles zelf (staat erop, bijv. 2, 5 of 10 l)', 'l'], ['druk', 'wat de manometer aanwijst', 'bar']],
+      waarom: '1 bar is ongeveer de normale luchtdruk. Bij 200 bar is het gas 200 keer samengeperst. Laat je het eruit, dan zet het 200 keer uit: een fles van 2 l levert 400 liter zuurstof.',
+      check: 'l × bar = liters gas bij gewone druk', vb: '10 l × 150 bar = 1500 l O₂.' },
+    { naam: 'Hoe lang kan ik toedienen?', f: 'tijd (min) = liters O₂ ÷ flow (l/min)',
+      terms: [['liters O₂', 'uit de formule hierboven', 'l'], ['flow', 'ingestelde stand van de flowmeter', 'l/min']],
+      waarom: 'Elke minuut verbruikt de patiënt de ingestelde flow. Hoe vaak past die in de voorraad? Dat is het aantal minuten. Rond bij twijfel naar beneden af.',
+      check: '[l] ÷ [l]/min = min', vb: '400 l ÷ 8 l/min = 50 minuten.' },
+    { naam: 'Met reserve', f: 'bruikbare liters = (druk − reserve) × waterinhoud',
+      terms: [['reserve', 'druk die je altijd in de fles laat', 'bar']],
+      waarom: 'Een fles mag niet helemaal leeg. Trek de reserve af vóór je vermenigvuldigt, dan reken je alleen met wat je echt mag gebruiken.',
+      check: '(bar − bar) × l = l', vb: '(120 − 20) × 5 l = 500 l.' },
+  ],
+  pergift: [
+    { naam: 'Aantal tabletten', f: 'tabletten = voorschrift ÷ sterkte per tablet',
+      terms: [['voorschrift', 'hoeveel de patiënt per keer krijgt', 'mg'], ['sterkte', 'hoeveel er in één tablet zit', 'mg']],
+      waarom: 'Hoe vaak past één tablet in de voorgeschreven dosis? Dat is het aantal tabletten.',
+      check: '[mg] ÷ [mg] = aantal', vb: '1000 mg ÷ 500 mg = 2 tabletten.' },
+    { naam: 'Per dag', f: 'dagdosis = aantal keer per dag × dosis per keer',
+      terms: [['dd', 'de die = per dag; "3 dd" = 3 keer per dag', ''], ['dosis per keer', 'wat je per moment geeft', 'mg']],
+      waarom: '3 dd 500 mg betekent drie momenten van 500 mg = 1500 mg per dag. Andersom: per gift = dagdosis ÷ aantal giften.',
+      check: 'keer/dag × mg = mg/dag', vb: '4 dd 1 g = 4 g per dag.' },
+    { naam: 'Hoe lang doe ik met de voorraad?', f: 'dagen = voorraad ÷ verbruik per dag',
+      terms: [['voorraad', 'aantal tabletten in de verpakking', ''], ['verbruik per dag', 'tabletten per dag', '']],
+      waarom: 'Eerst uitrekenen hoeveel tabletten er per dag op gaan, dan kijken hoe vaak dat in de verpakking past.',
+      check: '[tabl] ÷ [tabl]/dag = dagen', vb: '30 tabletten ÷ 3 per dag = 10 dagen.' },
+  ],
+};
+
+function checkHTML(s) { let i = 0; return esc(s).replace(/\[([^\]]+)\]/g, (_, x) => `<span class="cx" style="--i:${i++}">${x}</span>`); }
+function formuleCard(F, k) {
+  return `<article class="fcard" style="--k:${k}"><h4>${F.naam}</h4><div class="fbig">${esc(F.f)}</div>
+    <table class="fterms"><tbody>${F.terms.map(t => `<tr><th>${esc(t[0])}</th><td>${esc(t[1])}</td><td class="fu">${esc(t[2])}</td></tr>`).join('')}</tbody></table>
+    <p class="fwhy"><span class="flab">Waarom klopt dit?</span> ${F.waarom}</p>
+    <p class="fchk"><span class="flab">Eenheden-check</span> <span class="cxl">${checkHTML(F.check)}</span></p>
+    <p class="fvb"><span class="flab">Voorbeeld</span> ${esc(F.vb)}</p></article>`;
+}
+function formulesHTML(cat) { return `<div class="fgrid">${(FORMULES[cat] || []).map(formuleCard).join('')}</div>`; }
+function playFormules(root) { requestAnimationFrame(() => root.querySelectorAll('.fcard').forEach(c => c.classList.add('play'))); }
+ACT.formules = el => {
+  const c = el.dataset.cat;
+  modal(`<p class="eyebrow">Formules uitgelegd</p><h2>${CAT[c].name}</h2>${formulesHTML(c)}<div class="btn-row"><button class="btn" data-act="closeModal">Terug naar de som</button></div>`, 'wide');
+  playFormules($('#modal'));
+};
+VIEWS.formules = () => `<header class="ph"><div><p class="eyebrow"><a href="#rekenen">Rekentoets</a></p><h1>Formuleblad</h1><p class="sub">Alle formules op een rij: wat er staat, wat elk deel betekent en waarom het klopt.</p></div></header>
+  <section class="card fintro"><h3>Het belangrijkste trucje: reken met de eenheden mee</h3><p>Eenheden gedragen zich als getallen: wat boven én onder de streep staat, valt tegen elkaar weg. Blijft aan het eind precies de eenheid over waar om gevraagd wordt? Dan is je berekening (bijna zeker) goed opgezet.</p>
+    <p class="fchk big"><span class="cxl">${checkHTML('25 [mg] ÷ 10 [mg]/ml = 2,5 ml')}</span></p></section>
+  <nav class="chips fnav">${CATS.map(c => `<a class="chip" href="#f-${c.id}" data-act="fjump" data-cat="${c.id}">${c.short}</a>`).join('')}</nav>
+  ${CATS.map(c => `<section class="card fsec" id="f-${c.id}"><div class="row-between wrap"><h2>${c.name}</h2><button class="btn sm" data-act="theory" data-cat="${c.id}">${icon('book')} Uitleg met voorbeeld</button></div>${formulesHTML(c.id)}</section>`).join('')}`;
+VIEWS.formules.after = root => playFormules(root);
+ACT.fjump = el => { document.getElementById('f-' + el.dataset.cat)?.scrollIntoView({ behavior: 'smooth' }); };
 
 /* ===== Farmacologie: middelen, flashcards (Leitner), quiz ===== */
 const GROUPS = {
@@ -1937,6 +2143,7 @@ VIEWS.instellingen = () => {
   const cfgOk = CFG.supabaseUrl && CFG.supabaseAnonKey;
   return `<header class="ph"><div><h1>Instellingen</h1></div></header>
   <section class="card"><h3>Profiel</h3><form id="pform" class="form"><label>Naam<input id="pn" value="${esc(S.profile.name)}" autocomplete="given-name"></label><label>Toetsdatum<input type="date" id="px" value="${esc(S.profile.exam)}"></label><button class="btn pri" type="submit">Opslaan</button></form></section>
+  <section class="card"><h3>Lettergrootte</h3><p class="muted">Geldt alleen voor dit apparaat, zodat je op telefoon en laptop een eigen grootte kunt kiezen.</p>${zoomPicker()}<p class="zoom-demo">Voorbeeld: Hoeveel ml trek je op bij <b class="n">25 mg</b> en <b class="n">10 mg/ml</b>?</p></section>
   <section class="card"><div class="row-between"><h3>Synchronisatie laptop ↔ telefoon</h3><span class="sync-pill" data-s="local"><i></i><span>…</span></span></div>
     ${!cfgOk ? `<p>Synchronisatie is nog niet ingesteld. Vul in <code>index.html</code> bij <code>APP_CONFIG</code> de Supabase-URL en de anon key in (zie LEESMIJ). Tot die tijd wordt je voortgang alleen op dit apparaat bewaard.</p>`
       : SYNC.user ? `<p>Ingelogd als <b>${esc(SYNC.user.email)}</b>.${SYNC.last ? ` Laatst gesynchroniseerd om ${new Date(SYNC.last).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}.` : ''}</p>${SYNC.err ? `<p class="badc small">${esc(SYNC.err)}</p>` : ''}<div class="btn-row"><button class="btn pri" data-act="syncNow">${icon('sync')} Nu synchroniseren</button><button class="btn" data-act="logout">Uitloggen</button></div>`
